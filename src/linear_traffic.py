@@ -36,7 +36,6 @@ def prepare_features(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, pd.Seri
     y_no2 = data["no2"]
     return X, y_pm25, y_no2
 
-
 def train_linear_models(df: pd.DataFrame, test_size: float = 0.2, seed: int = 42) -> dict:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
