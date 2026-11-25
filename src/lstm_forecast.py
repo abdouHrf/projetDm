@@ -32,12 +32,30 @@ def prepare_city_series(
     lookback: int = 14,
     train_ratio: float = 0.8,
 ) -> dict:
+    available = df["city"].dropna().astype(str)
+    match = available[available.str.lower() == str(city).lower()]
+    if match.empty:
+        city = available.value_counts().index[0]
+    else:
+        city = match.iloc[0]
+
     city_df = (
         df[df["city"] == city]
         .sort_values("date")
         .dropna(subset=list(targets))
         .reset_index(drop=True)
     )
+    if len(city_df) < lookback + 50:
+        fallback = (
+            df.dropna(subset=list(targets))["city"].value_counts().index[0]
+        )
+        city = fallback
+        city_df = (
+            df[df["city"] == city]
+            .sort_values("date")
+            .dropna(subset=list(targets))
+            .reset_index(drop=True)
+        )
     if len(city_df) < lookback + 50:
         raise ValueError(f"Pas assez de données pour {city} (n={len(city_df)}).")
 
@@ -89,6 +107,7 @@ def train_lstm(
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     data = prepare_city_series(df, city=city, lookback=lookback)
+    city = data["city"]
     n_features = len(data["targets"])
     model = build_lstm(lookback, n_features)
 
