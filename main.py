@@ -1,12 +1,12 @@
 ﻿"""
-Projet 12 ÔÇö Surveillance Environnementale & Qualit├® de l'Air
+Projet 12 — Surveillance Environnementale & Qualité de l'Air
 
 Pipeline :
-  1. Chargement / g├®n├®ration des donn├®es (Inde / EPA-like + trafic urbain)
+  1. Chargement / génération des données (Inde / EPA-like + trafic urbain)
   2. EDA rapide
-  3. R├®gression lin├®aire (trafic ÔåÆ PM2.5 / NO2)
-  4. R├®gression logistique (alertes sanitaires)
-  5. LSTM (pr├®vision temporelle)
+  3. Régression linéaire (trafic → PM2.5 / NO2)
+  4. Régression logistique (alertes sanitaires)
+  5. LSTM (prévision temporelle)
   6. Coordination des mesures de restriction
 """
 
@@ -51,23 +51,23 @@ def run_eda(df) -> None:
     corr = df[corr_cols].corr()
     fig, ax = plt.subplots(figsize=(6, 5))
     sns.heatmap(corr, annot=True, cmap="RdYlBu_r", center=0, ax=ax, fmt=".2f")
-    ax.set_title("Corr├®lations pollution / trafic / m├®t├®o")
+    ax.set_title("Corrélations pollution / trafic / météo")
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "eda_correlation.png", dpi=140)
     plt.close(fig)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Projet 12 ÔÇö Qualit├® de l'air")
+    parser = argparse.ArgumentParser(description="Projet 12 — Qualité de l'air")
     parser.add_argument("--city", default="Delhi", help="Ville pour le LSTM")
     parser.add_argument("--epochs", type=int, default=20, help="Epochs LSTM")
     args = parser.parse_args()
 
-    print("Projet 12 : Surveillance Environnementale & Qualit├® de l'Air")
+    print("Projet 12 : Surveillance Environnementale & Qualité de l'Air")
     df, source = load_dataset()
     df["date"] = __import__("pandas").to_datetime(df["date"])
     df = add_alert_labels(df)
-    print(f"Donn├®es: {df.shape[0]} lignes | source={source}")
+    print(f"Données: {df.shape[0]} lignes | source={source}")
     print("Villes:", ", ".join(sorted(df["city"].dropna().unique().astype(str))))
 
     run_eda(df)
@@ -84,9 +84,9 @@ def main() -> None:
     plan = build_restriction_plan(df, lstm, logistic)
     print_plan(plan)
 
-    print("\nFigures ÔåÆ reports/figures/")
-    print("Mod├¿les ÔåÆ models/")
-    print("Plan ÔåÆ reports/plan_restriction.csv")
+    print("\nFigures → reports/figures/")
+    print("Modèles → models/")
+    print("Plan → reports/plan_restriction.csv")
 
 
 if __name__ == "__main__":
