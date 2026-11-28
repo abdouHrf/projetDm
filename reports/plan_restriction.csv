@@ -1,2 +1,2 @@
 city,pm25_pred_j1,no2_pred_j1,alert_proba,seuil_pm25,mesure_recommandee
-Delhi,47.51,25.4,0.388,60.0,Situation normale : surveillance continue
+Delhi,46.18,26.2,0.385,60.0,Situation normale : surveillance continue
